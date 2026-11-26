@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cert-watch"
+version = "0.1.0"
+description = "Check TLS certificate expiry and weak TLS settings for a list of hosts, and fail CI before a certificate lapses"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Harjeet J L" }]
+keywords = ["tls", "certificate", "expiry", "ssl", "devops", "ci", "monitoring"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Networking :: Monitoring",
+  "Environment :: Console",
+]
+
+[project.scripts]
+cert-watch = "cert_watch.cli:main"
+
+[tool.setuptools]
+packages = ["cert_watch"]
